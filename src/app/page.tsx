@@ -1,95 +1,67 @@
+"use client";
+import React from "react";
 import Image from "next/image";
-import styles from "./page.module.css";
+import HeroSection from "../components/herosection";
+import WorkSection from "../components/worksection";
+import ServiceSection from "../components/servicesection";
+import ContactSection from "../components/contactsection";
+import { Container, Row, Col, Button } from "react-bootstrap";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <main>
+      <HeroSection />
+      
+      <section id="about" className="section-padding bg-dark position-relative">
+        <Container>
+          <Row className="align-items-center">
+            <Col lg={6} className="mb-5 mb-lg-0">
+                <div className="position-relative pe-lg-5">
+                    <div className="position-absolute top-0 start-0 w-100 h-100 border border-secondary" style={{transform: 'translate(-20px, -20px)', zIndex: 0}}></div>
+                    <div className="position-relative" style={{zIndex: 1}}>
+                        <Image 
+                            src="/images/about.jpg" 
+                            alt="Chef" 
+                            width={600}
+                            height={700}
+                            className="img-fluid w-100"
+                            style={{objectFit: 'cover', filter: 'sepia(20%) contrast(1.1)'}}
+                        />
+                    </div>
+                </div>
+            </Col>
+            <Col lg={6}>
+              <h6 className="text-gold text-uppercase fw-bold mb-3" style={{letterSpacing: '3px'}}>About Us</h6>
+              <h2 className="display-4 fw-bold mb-4 text-white">
+                We Cook With <br/> <span className="text-gold fst-italic">Passion & Soul</span>
+              </h2>
+              <p className="text-secondary lead mb-4">
+                Established in 2010, Lumière has become a landmark for culinary excellence. 
+                We believe that food is not just sustenance, but an emotion that connects people.
+              </p>
+              <div className="row mb-5">
+                  <div className="col-6 border-end border-secondary">
+                      <h3 className="display-5 text-white fw-bold">15+</h3>
+                      <span className="text-gold text-uppercase small ls-1">Years of Service</span>
+                  </div>
+                  <div className="col-6 ps-4">
+                      <h3 className="display-5 text-white fw-bold">50+</h3>
+                      <span className="text-gold text-uppercase small ls-1">Awards Won</span>
+                  </div>
+              </div>
+              <Button className="btn-luxury">
+                  Read Our Story
+              </Button>
+            </Col>
+          </Row>
+        </Container>
+      </section>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      <WorkSection />
+      
+      <ServiceSection />
+      
+      <ContactSection />
+    </main>
   );
 }
